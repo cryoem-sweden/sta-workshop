@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.3.340">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>RyR1 tutorial, with the assistant</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 20,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body>
+
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#what-you-need" id="toc-what-you-need" class="nav-link active" data-scroll-target="#what-you-need">What you need</a></li>
+  <li><a href="#your-account-and-how-every-session-starts" id="toc-your-account-and-how-every-session-starts" class="nav-link" data-scroll-target="#your-account-and-how-every-session-starts">1. Your account, and how every session starts</a></li>
+  <li><a href="#install-the-client-and-sign-in-once" id="toc-install-the-client-and-sign-in-once" class="nav-link" data-scroll-target="#install-the-client-and-sign-in-once">2. Install the client and sign in (once)</a></li>
+  <li><a href="#start-the-assistant" id="toc-start-the-assistant" class="nav-link" data-scroll-target="#start-the-assistant">3. Start the assistant</a></li>
+  <li><a href="#have-it-check-the-installation" id="toc-have-it-check-the-installation" class="nav-link" data-scroll-target="#have-it-check-the-installation">4. Have it check the installation</a></li>
+  <li><a href="#every-time-you-come-back" id="toc-every-time-you-come-back" class="nav-link" data-scroll-target="#every-time-you-come-back">5. Every time you come back</a></li>
+  <li><a href="#have-it-read-the-frames-and-look-at-the-raw-tilts" id="toc-have-it-read-the-frames-and-look-at-the-raw-tilts" class="nav-link" data-scroll-target="#have-it-read-the-frames-and-look-at-the-raw-tilts">6. Have it read the frames and look at the raw tilts</a></li>
+  <li><a href="#create-the-project-with-all-five-series" id="toc-create-the-project-with-all-five-series" class="nav-link" data-scroll-target="#create-the-project-with-all-five-series">7. Create the project, with all five series</a></li>
+  <li><a href="#have-it-write-the-lane" id="toc-have-it-write-the-lane" class="nav-link" data-scroll-target="#have-it-write-the-lane">8. Have it write the lane</a></li>
+  <li><a href="#dry-run-yes-submission" id="toc-dry-run-yes-submission" class="nav-link" data-scroll-target="#dry-run-yes-submission">9. Dry run, yes, submission</a></li>
+  <li><a href="#while-the-jobs-run" id="toc-while-the-jobs-run" class="nav-link" data-scroll-target="#while-the-jobs-run">10. While the jobs run</a></li>
+  <li><a href="#look-at-the-picks" id="toc-look-at-the-picks" class="nav-link" data-scroll-target="#look-at-the-picks">11. Look at the picks</a></li>
+  <li><a href="#a-branch-161-aligned-by-aretomo2-optional" id="toc-a-branch-161-aligned-by-aretomo2-optional" class="nav-link" data-scroll-target="#a-branch-161-aligned-by-aretomo2-optional">12. A branch: 161 aligned by AreTomo2 (optional)</a></li>
+  <li><a href="#the-mra" id="toc-the-mra" class="nav-link" data-scroll-target="#the-mra">13. The MRA</a></li>
+  <li><a href="#read-the-classification-report" id="toc-read-the-classification-report" class="nav-link" data-scroll-target="#read-the-classification-report">14. Read the classification report</a></li>
+  <li><a href="#a-class-to-relion-5-optional" id="toc-a-class-to-relion-5-optional" class="nav-link" data-scroll-target="#a-class-to-relion-5-optional">15. A class to RELION 5 (optional)</a></li>
+  <li><a href="#good-to-know" id="toc-good-to-know" class="nav-link" data-scroll-target="#good-to-know">Good to know</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content column-page-left" id="quarto-document-content">
+
+<div class="course-content-page-shell">
+
+
+
+    <div class="course-navbar">
+
+        <div class="course-navbar-layout">
+
+            <div class="course-navbar-content">
+
+                <div class="course-navbar-title">
+
+<h1>Cryo-ET and Subtomogram averaging Workshop</h1>
+
+                </div>
+
+                <div class="course-navbar-menu">
+
+                    <div class="course-navbar-links">
+
+<a class="course-navbar-link" href="index.html" data-page="index.qmd">Overview</a>
+<a class="course-navbar-link" href="content/index.html" data-page="content/index.qmd">Content</a>
+<a class="course-navbar-link" href="schedule.html" data-page="schedule.qmd">Schedule</a>
+<div class="course-navbar-dropdown">
+<button class="course-navbar-link course-navbar-dropdown-toggle" type="button" aria-haspopup="true">Information<i class="bi bi-chevron-down course-navbar-dropdown-icon"></i></button>
+<div class="course-navbar-dropdown-menu">
+<a class="course-navbar-dropdown-link" href="preparation.html" data-page="preparation.qmd">Preparation</a>
+<a class="course-navbar-dropdown-link" href="setup-guide.html" data-page="setup-guide.qmd">Laptop setup guide</a>
+<a class="course-navbar-dropdown-link" href="practicalities.html" data-page="practicalities.qmd">Practicalities</a>
+<a class="course-navbar-dropdown-link" href="announcements.html" data-page="announcements.qmd">Announcements</a>
+<a class="course-navbar-dropdown-link" href="team.html" data-page="team.qmd">Team</a>
+<a class="course-navbar-dropdown-link" href="syllabus.html" data-page="syllabus.qmd">Syllabus</a>
+</div>
+</div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="course-navbar-brand">
+
+<img src="" data-course-asset="img/scilifelab-logo-full-neg.png" alt="SciLifeLab" class="course-navbar-logo course-navbar-logo-full" style="height: 46px; width: auto;">
+<img src="" data-course-asset="img/scilifelab-logo-neg.png" alt="" class="course-navbar-logo course-navbar-logo-symbol" style="height: 46px; width: auto;">
+
+            </div>
+
+        </div>
+
+    </div>
+
+<nav class="course-content-navigation" aria-label="Course content">
+    <div class="course-content-navigation-inner">
+        <button class="course-content-navigation-arrow course-content-navigation-arrow-left" type="button" tabindex="-1" aria-hidden="true">
+            <i class="bi bi-chevron-left"></i>
+        </button>
+        <div class="course-content-navigation-scroll">
+<a class="course-content-navigation-toggle course-content-navigation-introduction" href="" data-content-page="index.html">
+    Introduction
+</a>
+<div class="course-content-navigation-dropdown">
+    <button class="course-content-navigation-toggle" type="button" aria-haspopup="true" aria-expanded="false" title="nextPYP">
+        Day 1: nextPYP
+        <i class="bi bi-chevron-down course-content-navigation-icon"></i>
+    </button>
+    <div class="course-content-navigation-menu">
+<a class="course-content-navigation-link" href="" data-content-page="day-1/introduction.html">
+    nextPYP
+</a>
+</div>
+</div>
+<div class="course-content-navigation-dropdown">
+    <button class="course-content-navigation-toggle" type="button" aria-haspopup="true" aria-expanded="false" title="TomoBEAR">
+        Day 2: TomoBEAR
+        <i class="bi bi-chevron-down course-content-navigation-icon"></i>
+    </button>
+    <div class="course-content-navigation-menu">
+<a class="course-content-navigation-link" href="" data-content-page="day-2/introduction.html">
+    TomoBEAR
+</a>
+<a class="course-content-navigation-link" href="" data-content-page="day-2/ryr1-without-assistant.html">
+    RyR1 tutorial, without the assistant
+</a>
+<a class="course-content-navigation-link" href="" data-content-page="day-2/ryr1-with-assistant.html">
+    RyR1 tutorial, with the assistant
+</a>
+</div>
+</div>
+<div class="course-content-navigation-dropdown">
+    <button class="course-content-navigation-toggle" type="button" aria-haspopup="true" aria-expanded="false" title="Warp and M">
+        Day 3: Warp/M
+        <i class="bi bi-chevron-down course-content-navigation-icon"></i>
+    </button>
+    <div class="course-content-navigation-menu">
+<a class="course-content-navigation-link" href="" data-content-page="day-3/introduction.html">
+    Warp and M
+</a>
+</div>
+</div>
+</div>
+        <button class="course-content-navigation-arrow course-content-navigation-arrow-right" type="button" tabindex="-1" aria-hidden="true">
+            <i class="bi bi-chevron-right"></i>
+        </button>
+    </div>
+</nav></div>
+
+<script>
+
+document.documentElement.classList.add("course-content-page");
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const pageShell = document.querySelector(
+        ".course-content-page-shell"
+    );
+
+    const footer = document.querySelector(".landing-footer");
+
+
+    /*
+     * Move the generated content-page site chrome
+     * outside Quarto's main-content / TOC grid.
+     */
+
+    if (pageShell) {
+        const quartoContent =
+            document.querySelector("#quarto-content");
+
+        if (quartoContent) {
+            document.body.insertBefore(
+                pageShell,
+                quartoContent
+            );
+        } else {
+            document.body.insertBefore(
+                pageShell,
+                document.body.firstChild
+            );
+        }
+    }
+
+    const quartoGrid = document.querySelector("#quarto-content");
+
+    if (footer) {
+        (quartoGrid || document.body).appendChild(footer);
+    }
+
+    const pathname = window.location.pathname;
+    const contentMarker = "/content/";
+
+    const siteRoot = pathname.includes(contentMarker)
+        ? pathname.split(contentMarker)[0] + "/"
+        : "/";
+
+    const contentPath = pathname.includes(contentMarker)
+        ? pathname.split(contentMarker)[1].replace(/^\/+|\/+$/g, "")
+        : "";
+
+    const currentContentPage =
+        !contentPath || contentPath === "index"
+            ? "index.html"
+            : contentPath;
+
+    /*
+     * --------------------------------------------------------------------------
+     * Course content navigation links
+     * --------------------------------------------------------------------------
+     */
+    document.querySelectorAll(
+        ".course-content-navigation a[data-content-page]"
+    ).forEach(function (link) {
+        const page = link.dataset.contentPage;
+        const href = siteRoot + "content/" + page;
+
+        link.href = href;
+
+        if (currentContentPage === page) {
+            if (link.classList.contains(
+                "course-content-navigation-introduction"
+            )) {
+                link.classList.add(
+                    "course-content-navigation-toggle-active"
+                );
+            } else {
+                link.classList.add(
+                    "course-content-navigation-link-active"
+                );
+
+                const dropdown = link.closest(
+                    ".course-content-navigation-dropdown"
+                );
+
+                if (dropdown) {
+                    const toggle = dropdown.querySelector(
+                        ".course-content-navigation-toggle"
+                    );
+
+                    if (toggle) {
+                        toggle.classList.add(
+                            "course-content-navigation-toggle-active"
+                        );
+                    }
+                }
+            }
+        }
+    });
+
+    /*
+     * --------------------------------------------------------------------------
+     * Previous / next page navigation
+     * Show only the navigation for the current content page.
+     * --------------------------------------------------------------------------
+     */
+    document.querySelectorAll(
+        ".course-content-next-navigation[data-content-next-from]"
+    ).forEach(function (navigation) {
+        const isCurrentPage =
+            navigation.dataset.contentNextFrom === currentContentPage;
+
+        navigation.hidden = !isCurrentPage;
+
+        if (isCurrentPage) {
+            navigation.querySelectorAll(
+                "a[data-content-navigation-page]"
+            ).forEach(function (link) {
+                link.href =
+                    siteRoot + "content/" +
+                    link.dataset.contentNavigationPage;
+            });
+        }
+    });
+
+    /*
+     * Move the active navigation outside Quarto's content grid,
+     * directly before the footer.
+     */
+    const activePageNavigation = document.querySelector(
+        ".course-content-next-navigation:not([hidden])"
+    );
+
+    if (activePageNavigation) {
+        const pageFooter = document.querySelector(".landing-footer");
+        
+        if (pageFooter) {
+            pageFooter.parentNode.insertBefore(
+                activePageNavigation,
+                pageFooter
+            );
+        } else {
+            (quartoGrid || document.body).appendChild(activePageNavigation);
+        }
+    }
+
+    /*
+     * --------------------------------------------------------------------------
+     * Main course navbar links
+     * --------------------------------------------------------------------------
+     */
+    const isContentPage = pathname.includes("/content/");
+    const currentPage = pathname.split("/").pop() || "index.html";
+
+    document.querySelectorAll(
+        ".course-navbar-link, .course-navbar-dropdown-link"
+    ).forEach(function (link) {
+        const page = link.dataset.page;
+
+        if (!page) {
+            return;
+        }
+
+        let href;
+
+        if (page === "content/index.qmd") {
+            href = siteRoot + "content/index.html";
+        } else {
+            href = siteRoot + page.replace(".qmd", ".html");
+        }
+
+        link.href = href;
+
+        if (
+            isContentPage
+                ? page === "content/index.qmd"
+                : href.endsWith(currentPage)
+        ) {
+            link.classList.add("course-navbar-link-active");
+        }
+    });
+
+    /*
+     * --------------------------------------------------------------------------
+     * Course assets
+     * --------------------------------------------------------------------------
+     */
+    document.querySelectorAll("[data-course-asset]").forEach(function (image) {
+        image.src = siteRoot + image.dataset.courseAsset;
+    });
+
+    /*
+     * --------------------------------------------------------------------------
+     * Course content dropdowns
+     *
+     * The navigation bar scrolls sideways, which would clip normally
+     * positioned menus, so open menus use position: fixed and are
+     * placed under their toggle here.
+     * --------------------------------------------------------------------------
+     */
+    const contentNavScroll = document.querySelector(
+        ".course-content-navigation-scroll"
+    );
+
+    const contentDropdowns = document.querySelectorAll(
+        ".course-content-navigation-dropdown"
+    );
+
+    function positionContentMenu(dropdown) {
+        const toggle = dropdown.querySelector(
+            ".course-content-navigation-toggle"
+        );
+        const menu = dropdown.querySelector(
+            ".course-content-navigation-menu"
+        );
+
+        if (!toggle || !menu) {
+            return;
+        }
+
+        const rect = toggle.getBoundingClientRect();
+        const maxLeft = window.innerWidth - menu.offsetWidth - 8;
+
+        menu.style.top = (rect.bottom + 4) + "px";
+        menu.style.left = Math.max(8, Math.min(rect.left, maxLeft)) + "px";
+    }
+
+    function closeContentDropdown(dropdown) {
+        dropdown.classList.remove("is-open");
+
+        const toggle = dropdown.querySelector(
+            ".course-content-navigation-toggle"
+        );
+
+        if (toggle) {
+            toggle.setAttribute("aria-expanded", "false");
+        }
+    }
+
+    function closeAllContentDropdowns(except) {
+        document.querySelectorAll(
+            ".course-content-navigation-dropdown.is-open"
+        ).forEach(function (openDropdown) {
+            if (openDropdown !== except) {
+                closeContentDropdown(openDropdown);
+            }
+        });
+    }
+
+    function openContentDropdown(dropdown) {
+        closeAllContentDropdowns(dropdown);
+
+        dropdown.classList.add("is-open");
+
+        const toggle = dropdown.querySelector(
+            ".course-content-navigation-toggle"
+        );
+
+        if (toggle) {
+            toggle.setAttribute("aria-expanded", "true");
+        }
+
+        positionContentMenu(dropdown);
+    }
+
+    contentDropdowns.forEach(function (dropdown) {
+        const toggle = dropdown.querySelector(
+            ".course-content-navigation-toggle"
+        );
+
+        if (!toggle) {
+            return;
+        }
+
+        let closeTimer = null;
+
+        // Open on hover, for mouse users only.
+        dropdown.addEventListener("pointerenter", function (event) {
+            if (event.pointerType !== "mouse") {
+                return;
+            }
+
+            window.clearTimeout(closeTimer);
+            openContentDropdown(dropdown);
+        });
+
+        // Close shortly after the mouse leaves, so it can cross
+        // the small gap between the toggle and the menu.
+        dropdown.addEventListener("pointerleave", function (event) {
+            if (event.pointerType !== "mouse") {
+                return;
+            }
+
+            closeTimer = window.setTimeout(function () {
+                closeContentDropdown(dropdown);
+            }, 150);
+        });
+
+        // Toggle on click or tap (touchscreens and keyboard).
+        toggle.addEventListener("click", function (event) {
+            event.stopPropagation();
+
+            if (dropdown.classList.contains("is-open")) {
+                closeContentDropdown(dropdown);
+            } else {
+                openContentDropdown(dropdown);
+            }
+        });
+    });
+
+    // Close menus when clicking elsewhere or pressing Escape.
+    document.addEventListener("click", function () {
+        closeAllContentDropdowns(null);
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            closeAllContentDropdowns(null);
+        }
+    });
+
+    // Keep open menus under their toggle while scrolling or resizing.
+    function repositionOpenContentMenus() {
+        document.querySelectorAll(
+            ".course-content-navigation-dropdown.is-open"
+        ).forEach(positionContentMenu);
+    }
+
+    window.addEventListener("resize", repositionOpenContentMenus);
+    window.addEventListener(
+        "scroll", repositionOpenContentMenus, { passive: true }
+    );
+
+    if (contentNavScroll) {
+        contentNavScroll.addEventListener(
+            "scroll", repositionOpenContentMenus, { passive: true }
+        );
+
+        // Scroll the current module into view, so it is visible
+        // when the bar is wider than the screen.
+        const activeToggle = contentNavScroll.querySelector(
+            ".course-content-navigation-toggle-active"
+        );
+
+        if (activeToggle) {
+            const activeItem =
+                activeToggle.closest(".course-content-navigation-dropdown")
+                || activeToggle;
+
+            contentNavScroll.scrollLeft =
+                activeItem.offsetLeft
+                - (contentNavScroll.clientWidth - activeItem.offsetWidth) / 2;
+        }
+    }
+
+    /*
+     * --------------------------------------------------------------------------
+     * Content navigation scroll indicators
+     * Show the fade and arrow on each side that has more modules.
+     * --------------------------------------------------------------------------
+     */
+    const contentNav = document.querySelector(".course-content-navigation");
+
+    function updateContentNavArrows() {
+        if (!contentNav || !contentNavScroll) {
+            return;
+        }
+
+        const maxScroll =
+            contentNavScroll.scrollWidth - contentNavScroll.clientWidth;
+
+        contentNav.classList.toggle(
+            "can-scroll-left",
+            contentNavScroll.scrollLeft > 1
+        );
+
+        contentNav.classList.toggle(
+            "can-scroll-right",
+            contentNavScroll.scrollLeft < maxScroll - 1
+        );
+    }
+
+    if (contentNav && contentNavScroll) {
+        contentNav.querySelectorAll(
+            ".course-content-navigation-arrow"
+        ).forEach(function (arrow) {
+            const direction = arrow.classList.contains(
+                "course-content-navigation-arrow-left"
+            ) ? -1 : 1;
+
+            arrow.addEventListener("click", function () {
+                contentNavScroll.scrollBy({
+                    left: direction * contentNavScroll.clientWidth * 0.7,
+                    behavior: "smooth"
+                });
+            });
+        });
+
+        contentNavScroll.addEventListener(
+            "scroll", updateContentNavArrows, { passive: true }
+        );
+        window.addEventListener("resize", updateContentNavArrows);
+
+        // Check again once fonts and images have loaded,
+        // since they can change the width of the modules.
+        window.addEventListener("load", updateContentNavArrows);
+
+        updateContentNavArrows();
+    }
+    
+    /*
+     * --------------------------------------------------------------------------
+     * TOC link navigation and active state
+     * --------------------------------------------------------------------------
+     */
+    function setActiveTocLink(selectedLink) {
+        document.querySelectorAll("#TOC .nav-link").forEach(function (link) {
+            link.classList.remove("active");
+            link.removeAttribute("aria-current");
+        });
+
+        selectedLink.classList.add("active");
+        selectedLink.setAttribute("aria-current", "location");
+    }
+
+    // Start with the first TOC item active when the page opens at the top.
+    window.addEventListener("load", function () {
+        const firstTocLink = document.querySelector("#TOC .nav-link");
+
+        if (firstTocLink && window.scrollY < 10) {
+            setActiveTocLink(firstTocLink);
+        }
+    });
+
+    // Navigate to and activate the selected section when a TOC item is clicked.
+    document.addEventListener("click", function (event) {
+        const link = event.target.closest(
+            '#TOC a[data-scroll-target]'
+        );
+
+        if (!link) {
+            return;
+        }
+
+        const target = document.querySelector(link.dataset.scrollTarget);
+
+        if (!target) {
+            return;
+        }
+
+        event.preventDefault();
+
+        history.pushState(null, "", link.href);
+
+        target.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+        // Set it again after Quarto has processed the click.
+        setActiveTocLink(link);
+
+        window.setTimeout(function () {
+            setActiveTocLink(link);
+        }, 150);
+    }, true);
+});
+</script>
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">RyR1 tutorial, with the assistant</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+</header>
+
+<p>This tutorial takes you from a course account on cryoem.se, the cluster of the Stockholm workshop, to class averages, with the pipeline’s terminal assistant. Your account already has the pipeline installed; you install the assistant’s client. From there the assistant works beside you: it checks the installation, reads the frames, draws the raw tilts into a PDF that shows the gold beads and the tilt axis, writes the lane file, checks it and submits it. You run what it hands you, answer its questions, read what it shows you, and say yes or no. The data are RyR1 in native membranes, five tilt-series of SerialEM TIFF frames with gold beads.</p>
+<pre class="text"><code>start a session + client ─▶ the assistant checks the installation
+   ─▶ it reads the frames and draws the raw tilts: beads and axis   (a PDF)
+   ─▶ you create the project
+   ─▶ it writes the lane; dry run, your yes, submission 1
+        frames → tomograms → picks → particles                     (4 Slurm jobs)
+   ─▶ you look at the report and the picks
+   ─▶ optional: a branch, 161 aligned by AreTomo2                  (2 Slurm jobs)
+   ─▶ submission 2: MRA classification                             (1 Slurm job, 1 GPU)
+   ─▶ you read the classification report
+   ─▶ optional: a class exported to RELION 5</code></pre>
+<p>You will end with tomograms of the five series at 13.44 Å/px, RyR1 picks on their membranes, and an MRA classification of the picks: a few class averages and a noise class that collects the false picks.</p>
+<p>The assistant runs in one of two clients. Both are started by <code>scripts/assistant</code>, with the pipeline’s own instructions, skills, guard and permission rules (<a href="https://github.com/aberdichevskaia/cryoet-pipeline/blob/main/assistant/README.md">assistant/README.md</a>):</p>
+<ul>
+<li><strong>Claude Code</strong>, Anthropic’s, for a Claude account: <code>scripts/assistant</code>;</li>
+<li><strong>Codex</strong>, OpenAI’s, for a ChatGPT account: <code>scripts/assistant --codex</code>.</li>
+</ul>
+<p>Use the one your account is for. The steps are the same in both, and where the two differ, this tutorial says so. On the pipeline’s 13 evaluation cases, graded blind on 14 November 2026, they did about equally well. What the assistant may do, in either:</p>
+<table class="table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>It</th>
+<th>without asking</th>
+<th>after your explicit yes</th>
+<th>never</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>read files, QC, logs, <code>squeue</code>, <code>sacct</code>, <code>sinfo</code></td>
+<td>✓</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>check the installation (<code>show_setup.py</code>)</td>
+<td>✓</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>read a data folder, draw its raw tilts (<code>show_folder.py</code>, <code>show_tilts.py</code>), dry runs</td>
+<td>✓</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>write a lane file</td>
+<td></td>
+<td>✓ (the client shows you the file and asks)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>submit, with <code>--overwrite</code>, cancel a job</td>
+<td></td>
+<td>✓ each its own yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>export a class of an MRA run to RELION 5</td>
+<td></td>
+<td>✓</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>install: pip, micromamba, <code>module load</code>, an installer; edit <code>~/.bashrc</code> (you do, with its commands)</td>
+<td></td>
+<td></td>
+<td>✓</td>
+</tr>
+<tr class="even">
+<td><code>srun</code>, <code>sbatch</code> directly, git, change code, docs or the journal</td>
+<td></td>
+<td></td>
+<td>✓</td>
+</tr>
+<tr class="odd">
+<td>run RELION, <code>relion_commands.sh</code> or <code>mpirun</code> (you run them, in a job)</td>
+<td></td>
+<td></td>
+<td>✓</td>
+</tr>
+</tbody>
+</table>
+<p>The submission scripts hold it to its yes themselves: a submission from the assistant must repeat the dry run you were shown, unchanged, within 30 minutes, with the reason you gave, and the project’s journal records it.</p>
+<blockquote class="blockquote">
+<p><strong>Status, 26 November 2026.</strong> On cryoem.se the assistant ran in Claude Code under a course account from 19 to 25 November 2026: it took that account through the installation on 22–23 November, with fixes to the pipeline in between, and wrote a lane for these data. The course’s lane then ran through the MRA on all five series on 25–26 November: motion correction, alignment and the tomograms in 30 minutes, picking and particles in 1 hour 28 minutes, and the MRA in 8 hours on one A5000. Since then the course’s MRA searches its first two rounds on a coarser grid (step 8); so set, it took 1 hour 20 minutes on one A5000 there. The course’s results hold the MRA of 25–26 November, under the old name (step 10). Picking had first failed at its first angle: pytom-match-pick’s CuPy cannot compile one of its kernels there. The assistant found it in the playbook, entry I-9, and narrowed it down with tests on a GPU node; <code>session.sh</code> now turns that part of CuPy off, and the run above picked with it off. The branch of step 12 ran on 161 on 24 November. That run’s results are the course’s results of step 10. A course account was installed on 26 November as yours was, in about ten minutes, and its check on an A5000 found no problem; <code>session.sh</code> ran there, and another account installed as yours picked with it as well. On 30 November a course account went on from a copy of the course’s results: the MRA, submitted from the copy, read its 2,278 particles there and ran the first of its five iterations in 24 minutes, and the export’s dry run of the copied MRA passed (step 15). Not run there yet: Codex and the tilt preview of step 6 on these TIFF frames. At MDC the same lane ran through the MRA on four of the series on 19–20 November, and through fine alignment on all five on 23 November. Tell Anna what happened.</p>
+</blockquote>
+<section id="what-you-need" class="level2">
+<h2 data-anchor-id="what-you-need">What you need</h2>
+<ul>
+<li><strong>A course account on cryoem.se</strong> and an SSH connection to <code>login2.cryoem.se</code>: a terminal, or VS Code with Remote SSH. You, and the assistant, run everything there. The heavy work runs in Slurm jobs, which the pipeline’s scripts submit.</li>
+<li><strong>Room in your home folder</strong>, which has no quota on course accounts. The installation there takes about 27 GB (one course account, 24 November 2026). The outputs at bin8 add the motion-corrected sums and stacks and the tomograms: 8.4 GB for 161 alone up to the tomogram, with both alignments of step 12, so plan for some 40 GB for the five series. The clients add about half a gigabyte (Claude Code) or a gigabyte (Codex), plus their sessions.</li>
+<li><strong>An account for one of the two clients.</strong>
+<ul>
+<li>Claude Code: a Claude subscription that includes it, that is Pro, Max, Team or Enterprise.</li>
+<li>Codex: a ChatGPT plan; Codex is part of every plan, from Free to Enterprise. Signing in from the cluster uses a device code, which must be enabled in ChatGPT’s security settings, or by your workspace’s admin. Step 2 says what to do if it is not.</li>
+</ul></li>
+<li><strong>Terms that exclude training on your data.</strong> Set them before the first session.
+<ul>
+<li>Claude: a Team or Enterprise seat has them by default. On a personal Pro or Max plan, turn off the setting that lets Anthropic use your chats to improve its models (claude.ai → Settings → Privacy).</li>
+<li>ChatGPT: a Business, Enterprise or Edu workspace has them by default. On a personal plan, turn off <strong>Improve the model for everyone</strong> (ChatGPT → Settings → Data controls). Codex has a separate setting, <strong>Include environments</strong>, in Codex’s settings, which that one does not change: turn it off too.</li>
+</ul></li>
+<li><strong>To know what leaves the cluster.</strong> In a session, the text the assistant reads goes to Anthropic, or to OpenAI in Codex: log excerpts, file paths, lane files, QC records, the output of the checks, and any picture it opens. The frames and the tomograms do not.</li>
+<li><strong>On your laptop</strong>: <code>scp</code> or another SFTP client, to copy PDFs and folders from the cluster; and ChimeraX with ArtiaX, installed as the course’s <a href="https://cryoem-sweden.github.io/sta-workshop/2612/setup-guide.html">setup guide</a> says, or IMOD’s <code>3dmod</code>, to see the picks in 3D.</li>
+<li><strong>Time for the client’s installation and sign-in</strong>, then for the queue. While the jobs run, the session can be closed.</li>
+</ul>
+</section>
+<section id="your-account-and-how-every-session-starts" class="level2">
+<h2 data-anchor-id="your-account-and-how-every-session-starts">1. Your account, and how every session starts</h2>
+<p>Your account has the pipeline installed, in one folder of your home, <code>~/cryoet</code>: the environments, the downloads, and the clone, <code>~/cryoet/cryoet-pipeline</code>, which the outputs go into. The programs are installed once for the whole cluster, under <code>/opt/cryoem</code>. The course’s module, <code>tomobear/2026</code>, names the two files the course shares: MemBrain-seg’s model, which segments the membranes, and the assistant’s reference library, the manuals of IMOD, pytom-match-pick and the other tools at the versions installed here.</p>
+<p>None of it is in <code>~/.bashrc</code>: the same account serves another part of the workshop, which should see none of it. So <strong>every new terminal</strong> starts with two lines:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">module</span> load tomobear/2026</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> ~/cryoet/session.sh</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Loading the module prints a warning that <code>MAMBA_ROOT_PREFIX</code> is not set. It comes from the micromamba module that the course’s module loads, and is expected: <code>session.sh</code>, the second line, sets it.</p>
+<p><code>session.sh</code> is <a href="https://github.com/aberdichevskaia/cryoet-pipeline/blob/main/docs/tutorials/ryr1/stockholm-session.sh"><code>docs/tutorials/ryr1/stockholm-session.sh</code></a>, copied there by the installation. It names the cluster’s programs and the environments in <code>~/cryoet</code>, goes to the clone’s root, activates the pipeline’s environment, and says so: <code>pipeline session: …/cryoet/cryoet-pipeline, environment cryoet-pipeline</code>. It refuses to run before the module. Check that the module set its two files:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"</span><span class="va">$MEMBRAIN_CKPT</span><span class="st">"</span> <span class="st">"</span><span class="va">$CRYOET_LIBRARY</span><span class="st">"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>It should print <code>/mnt/cephfs/home/tomobear/models/MemBrain_seg_v10_alpha.ckpt</code> and <code>/mnt/cephfs/home/tomobear/cryoet-library</code>. The library has to be there before the assistant starts: the launcher hands it to the session at the start. The assistant runs the pipeline’s scripts in the shell it was started from, and your jobs take that shell’s variables: start it only from a terminal where both lines ran.</p>
+</section>
+<section id="install-the-client-and-sign-in-once" class="level2">
+<h2 data-anchor-id="install-the-client-and-sign-in-once">2. Install the client and sign in (once)</h2>
+<p>Install the client your account is for, Claude Code or Codex, into your home folder.</p>
+<p><strong>Claude Code.</strong> If <code>claude --version</code> already prints a version, skip to the sign-in. Otherwise:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSL</span> https://claude.ai/install.sh <span class="kw">|</span> <span class="fu">bash</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>It installs <code>claude</code> in <code>~/.local/bin</code>; open a new terminal if <code>claude --version</code> does not find it. Then sign in once, from any folder:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">claude</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Claude Code prints a link: open it in a browser on your laptop, sign in with your Claude account, and paste the code it gives you back into the terminal. Type <code>/exit</code> to leave. From now on, start Claude Code only through the launcher of step 3: it is what gives it the pipeline’s rules.</p>
+<p><strong>Codex.</strong> If <code>codex --version</code> already prints a version, skip to the sign-in. Otherwise install it with OpenAI’s installer:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSL</span> https://chatgpt.com/codex/install.sh <span class="kw">|</span> <span class="fu">sh</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Open a new terminal if <code>codex --version</code> does not find it afterwards. Then sign in once, through the launcher, from your clone:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/cryoet/cryoet-pipeline</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="ex">scripts/assistant</span> <span class="at">--codex</span> <span class="at">--login</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>The assistant’s Codex keeps its own sign-in and settings in <code>~/.cryoet-assistant/codex</code>, apart from any Codex of your own, so sign in this way and not with <code>codex login</code>. Over SSH the launcher asks for a device code: open the link it prints in a browser on your laptop, sign in with your ChatGPT account (your workspace’s, if you have one), and enter the one-time code it shows. If device code login is not enabled for you, the sign-in fails and the launcher names the other way, a browser login through an SSH tunnel; <a href="https://github.com/aberdichevskaia/cryoet-pipeline/blob/main/assistant/README.md#signing-in-to-codex-on-a-cluster">assistant/README.md</a> says how. Treat <code>~/.cryoet-assistant/codex/auth.json</code> like a password.</p>
+<p>If Codex is the only client you will use, this line makes <code>scripts/assistant</code> start Codex without <code>--codex</code>. Type it after the two lines of step 1, in each new terminal, since <code>~/.bashrc</code> stays as it is:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">CRYOET_ASSISTANT_BACKEND</span><span class="op">=</span>codex</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>From now on, start Codex for the pipeline only through the launcher: it is what gives it the pipeline’s rules.</p>
+</section>
+<section id="start-the-assistant" class="level2">
+<h2 data-anchor-id="start-the-assistant">3. Start the assistant</h2>
+<p>In a terminal where the two lines of step 1 ran, which leaves you at the clone’s root with the pipeline’s environment active:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">scripts/assistant</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>For Codex, <code>scripts/assistant --codex</code>.</p>
+<p>The launcher prints the reference library it gives the session (<code>library snapshot …, read-only</code>). If it prints no such line, <code>CRYOET_LIBRARY</code> is not set in this terminal: the module of step 1 is not loaded.</p>
+<ul>
+<li><strong>Claude Code</strong> may ask whether you trust the folder. It is your clone: yes.</li>
+<li><strong>Codex</strong> opens on a <strong>Folder access</strong> screen at every start: choose <strong>1. Open restricted</strong> (Enter). The launcher marks the clone untrusted on purpose, so that no settings inside the clone apply; the assistant’s own rules and guard come from its Codex home and act all the same. If you are ever offered to trust the folder, do not. If Codex warns about <code>--dangerously-bypass-hook-trust</code>, that is expected: it is how the launcher makes sure the guard runs.</li>
+</ul>
+<p>Then:</p>
+<ul>
+<li><code>scripts/assistant -c</code> (or <code>scripts/assistant --codex -c</code>) continues your last session: after a lost connection, or the next day, in a new terminal after the two lines of step 1 (step 5). The jobs do not depend on the session: they run whether it is open or not.</li>
+<li>The model. In Claude Code the default is <code>claude-opus-5-5</code>, and <code>scripts/assistant --model claude-sonnet-5-5</code> starts a cheaper one. In Codex it is <code>gpt-6.1-sol</code>, reasoning at <code>high</code>; <code>scripts/assistant --codex --effort   medium</code> makes it reason less. Give a full model ID, and to change the model start a new session rather than using <code>/model</code>, so that the journal names the right one.</li>
+<li>Write to it in English or in Russian; it answers in the language you use.</li>
+</ul>
+</section>
+<section id="have-it-check-the-installation" class="level2">
+<h2 data-anchor-id="have-it-check-the-installation">4. Have it check the installation</h2>
+<p>Ask in your own words, with what it cannot know:</p>
+<blockquote class="blockquote">
+<p>I am on cryoem.se for the Stockholm course. The pipeline is installed in ~/cryoet, my clone is ~/cryoet/cryoet-pipeline, and this shell has the module tomobear/2026 and ~/cryoet/session.sh loaded. I want to run the lane docs/tutorials/ryr1/ryr1-tutorial-stockholm.toml. Check the installation.</p>
+</blockquote>
+<p>It checks with <code>scripts/show_setup.py</code>, following its <code>install</code> skill. The check writes nothing. It shows the clone, the room where the environments, downloads and temporary files go, the pipeline’s environment, every tool the lane needs with its version, and which of the cluster’s GPUs each program can run on. Your home has no quota; if the check says it cannot read one, that is right. It should show no problems (<code>Problems (0): none</code>). Notes that IMOD 5.2.1 or MotionCor3 1.1.2 has not run in the pipeline are expected: the check knows one tested version of each, and both ran in the course’s run of 25 November. Each problem and each note names an entry of the playbook, <code>docs/agent/playbook/</code>, which the assistant reads and explains.</p>
+<p>The installation ran the same check on your account in a short job on one of the course’s A5000 cards, where it also compares the driver with the CUDA of each program. If the assistant proposes to run that part again, it gives you an <code>srun</code> line: check that it carries <code>--partition=cryo5000 --reservation=tomo --gres=gpu:a5000:1</code>, since the course’s cards are reserved for <code>tomo</code>. You run it; it reads what it printed. On the card the check also compiles one of pytom-match-pick’s kernels, with CuPy’s CUB and without: a note that the kernel fails with CUB and that the shell turns CUB off is expected on this cluster, where <code>session.sh</code> turns it off (playbook entry I-9).</p>
+<p>It never installs anything itself and never edits <code>~/.bashrc</code>. If it finds something missing, it gives you the command, and you run it in your own terminal; on these accounts nothing should be missing, so tell Anna too. If it proposes lines for <code>~/.bashrc</code>, say no: on this account the two lines of step 1 do that job, and a tool it calls missing most often means they were not run in the terminal the assistant was started from.</p>
+<p><strong>What your account has.</strong> These are the installation’s values on cryoem.se, for checking what the assistant reports, and for doing the same on another cluster.</p>
+<table class="table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>What</th>
+<th>On cryoem.se</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>CRYOET_WORK</code>, <code>MAMBA_ROOT_PREFIX</code>, <code>PIP_CACHE_DIR</code></td>
+<td>in <code>~/cryoet</code>: <code>~/cryoet</code>, <code>~/cryoet/micromamba</code>, <code>~/cryoet/cache/pip</code></td>
+</tr>
+<tr class="even">
+<td>micromamba</td>
+<td><code>module load micromamba/2.5.0</code>, then its shell hook, <code>eval "$(micromamba shell hook --shell bash)"</code></td>
+</tr>
+<tr class="odd">
+<td><code>ENV_MANAGER</code></td>
+<td><code>micromamba</code>: the jobs activate the pipeline’s environment with it</td>
+</tr>
+<tr class="even">
+<td><code>IMOD_DIR</code></td>
+<td><code>/opt/cryoem/imod/5.2.1</code></td>
+</tr>
+<tr class="odd">
+<td><code>CTFFIND5</code></td>
+<td><code>/opt/cryoem/ctffind/5.0.2/bin/ctffind</code>; the cluster’s CTFFIND 4 is refused</td>
+</tr>
+<tr class="even">
+<td><code>MOTIONCOR3</code></td>
+<td><code>/opt/cryoem/motioncor3/1.1.1/bin/MotionCor3</code>, which reports itself as 1.1.2</td>
+</tr>
+<tr class="odd">
+<td><code>ARETOMO</code></td>
+<td><code>/opt/cryoem/aretomo2/1.1.2/bin/AreTomo2</code>, which reports itself as 1.1.3</td>
+</tr>
+<tr class="even">
+<td><code>LD_LIBRARY_PATH</code></td>
+<td>begins with <code>/opt/tcbsys/cuda/12.6.2/lib64</code>, CUDA 12’s libraries, which MotionCor3 and AreTomo2 need</td>
+</tr>
+<tr class="odd">
+<td>the <code>cryoet-pipeline</code> environment</td>
+<td>Python 3.13, your clone installed with <code>pip install -e .</code>, and <code>imagecodecs</code>; its PyTorch a CUDA build</td>
+</tr>
+<tr class="even">
+<td>the <code>pytom_tm</code> environment</td>
+<td>Python 3.12, CuPy for CUDA 12 from conda-forge, pytom-match-pick 0.14.0; <code>PYTOMO_MP_DIR</code> is its <code>bin</code> folder</td>
+</tr>
+<tr class="odd">
+<td><code>CUPY_ACCELERATORS</code></td>
+<td>set to nothing: CuPy’s CUB off, which pytom-match-pick’s CuPy cannot compile here (playbook entry I-9)</td>
+</tr>
+<tr class="even">
+<td>the <code>membrain</code> environment</td>
+<td>Python 3.9, MemBrain-seg 0.0.10; <code>MEMBRAIN_EXE</code> is its <code>bin/membrain</code></td>
+</tr>
+<tr class="odd">
+<td><code>MEMBRAIN_CKPT</code>, <code>CRYOET_LIBRARY</code></td>
+<td>from <code>module load tomobear/2026</code>; everything above, from <code>session.sh</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>imagecodecs</code> lets step 6 read the TIFF frames if they are compressed: tifffile decodes compressed TIFF only with it. If it is missing, step 6 says so, and the assistant gives you the command then.</p>
+</section>
+<section id="every-time-you-come-back" class="level2">
+<h2 data-anchor-id="every-time-you-come-back">5. Every time you come back</h2>
+<p>Start the same way: a new terminal, the two lines of step 1, and the assistant, continuing your last session with <code>-c</code>:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">module</span> load tomobear/2026</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> ~/cryoet/session.sh</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="ex">scripts/assistant</span> <span class="at">-c</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>For Codex, the last line is <code>scripts/assistant --codex -c</code>. Without <code>-c</code> a new session starts.</p>
+</section>
+<section id="have-it-read-the-frames-and-look-at-the-raw-tilts" class="level2">
+<h2 data-anchor-id="have-it-read-the-frames-and-look-at-the-raw-tilts">6. Have it read the frames and look at the raw tilts</h2>
+<p>The frames are in the course folder, which every course account can read: <code>/mnt/cephfs/home/tomobear/data/ryr1</code>, also <code>~/tomobear/ryr1</code> through the link your home has to the course’s data folder. Do not copy them: every group would hold its own copy of the same frames, and the pipeline only reads them.</p>
+<blockquote class="blockquote">
+<p>The RyR1 frames are in /mnt/cephfs/home/tomobear/data/ryr1: SerialEM TIFF, no mdocs, gain.mrc beside them. Read the folder, then look at the raw tilts of 039: are there gold beads, and which way does the tilt axis run?</p>
+</blockquote>
+<p>What it does, following its <code>lane-config</code> skill:</p>
+<ol type="1">
+<li><strong>Reads the folder</strong> with <code>scripts/show_folder.py</code>, writes the file-name pattern, and shows you a table: series, tilts, angle range, frames per tilt, pixel size. The series, the tilt number and the angle are in each file name, <code>tomogram_039_001_-42.0.tif</code>, since there are no mdocs. Check the table against what was collected: five series (039, 096, 097, 125, 161) of 29 tilts, −42° to +42°, 10 frames, 0.84 Å/px. Say so, or say what is wrong.</li>
+<li><strong>Draws the raw tilts</strong> of 039 with <code>scripts/show_tilts.py</code>, which writes only a PDF, <code>outputs/tilt-previews/ryr1_039.pdf</code>. It reads nine tilts: the one nearest 0°, the lowest, the highest, and the four highest on each side, and adds up each tilt’s frames without gain or motion correction. That is about nine gigabytes to read, so it takes some minutes.</li>
+<li><strong>Tells you what it printed</strong>: the dark round spots and their size, and the tilt axis measured from the tilts. It reads these numbers, not the pictures: the PDF is for you to look at.</li>
+</ol>
+<p>If <code>show_tilts.py</code> stops saying that tifffile needs the imagecodecs package, the assistant gives you the install command for the pipeline’s environment; run it in your own terminal, then ask it to try again.</p>
+<p><strong>Open the PDF.</strong> In VS Code connected over SSH, open it from the file tree (VS Code needs a PDF viewer extension for that). Or copy it to your laptop. In a terminal on the laptop, name your clone on the cluster once, with your account in place of <code>&lt;account&gt;</code>:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="va">CLONE</span><span class="op">=&lt;</span>account<span class="op">&gt;</span>@login2.cryoem.se:cryoet/cryoet-pipeline</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>and copy the PDF from it:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">scp</span> <span class="st">"</span><span class="va">$CLONE</span><span class="st">/outputs/tilt-previews/ryr1_039.pdf"</span> .</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>A graphical SFTP client does the same: the PDF is in your home on the cluster, under <code>cryoet/cryoet-pipeline/outputs/tilt-previews/</code>.</p>
+<p><strong>Gold beads.</strong> The pages show the tilt nearest 0°, the lowest and the highest, with the dark round spots circled, and the darkest of them close up. Gold beads are the darkest, roundest spots, the same size everywhere. Do the spots look like beads, and is the size close to 10 nm, the usual gold? With beads, the lane aligns on them; without, it would align by patch tracking or by AreTomo2.</p>
+<p><strong>The tilt axis.</strong> The tilts on either side of 0° are compared in pairs, the more tilted one stretched across each candidate axis, and the best axis is the one where they match. The PDF gives it as a line on the image and as an angle from the Y axis, the way IMOD counts it, in two forms, such as 84° or −96°. The two are the same line: the measurement has no sign, and the two signs give tomograms of opposite hand. At MDC, IMOD’s tiltalign solved 84.0 on four of these series, starting from an axis read by eye; on 161, AreTomo2 refined it to 83.9 on cryoem.se. So 039 should read about 84, give or take a degree or two. If it reads about 96 (or −84), the preview has read the TIFF rows in the other order from MotionCor3: keep 84, which was solved on MotionCor3’s sums, and tell Anna.</p>
+<blockquote class="blockquote">
+<p><strong>Status, 24 November 2026.</strong> <code>show_tilts.py</code> is new. On MRC stacks of two EMPIAR datasets it found the axis within one degree of their mdocs, and 62 gold beads of 10 nm on one of them. It has not read TIFF frames on the cluster yet: this step is its first run on them. Tell Anna what it read.</p>
+</blockquote>
+<p>To look at another series, ask for it; each is another nine gigabytes to read.</p>
+</section>
+<section id="create-the-project-with-all-five-series" class="level2">
+<h2 data-anchor-id="create-the-project-with-all-five-series">7. Create the project, with all five series</h2>
+<p>The project is the folder that holds everything the pipeline writes about these data, <code>outputs/ryr1-tutorial</code>, in your clone. This step is yours, not the assistant’s. In a terminal of your own, in the clone with the environment active:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cryoet</span> init <span class="at">--frames</span> /mnt/cephfs/home/tomobear/data/ryr1 <span class="dt">\</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">--out</span> outputs/ryr1-tutorial <span class="at">--frames-pattern</span> <span class="dt">\</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">'tomogram_(?P&lt;series&gt;\d+)_(?P&lt;tilt&gt;\d+)_(?P&lt;angle&gt;[-+]?\d+(?:\.\d+)?)\.tif'</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>It prints each series with its tilt count, angle range, frames per tilt and pixel size: the numbers of step 6. A project is never created a second time: <code>cryoet init</code> refuses a folder that holds one, since it would start its registry empty and lose everything in it. A series left out can join later, with the <code>cryoet init … --add-series</code> command a dry run prints, which keeps the rest of the project as it is.</p>
+</section>
+<section id="have-it-write-the-lane" class="level2">
+<h2 data-anchor-id="have-it-write-the-lane">8. Have it write the lane</h2>
+<p>A <em>lane</em> is one TOML file that says how a dataset is processed: where the data are, every setting of every step, and how the fixed chain of steps is cut into Slurm jobs. Ask for one:</p>
+<blockquote class="blockquote">
+<p>I created the project outputs/ryr1-tutorial with cryoet init, all five series. I want a bin8 lane up to the MRA for all five, with this course’s Slurm options. I want to look at the picks before the MRA. Ask me what you cannot read.</p>
+</blockquote>
+<p>What it does, following its <code>lane-config</code> skill:</p>
+<ol type="1">
+<li><p><strong>Reads the closest lane at this site.</strong> That is likely <code>docs/tutorials/ryr1/ryr1-tutorial-stockholm.toml</code>, made for these frames on cryoem.se: its comments say where each value came from. It copies the rows marked <em>site</em> from it, such as the partitions; the other values come from the data, your answers and the lab’s rules.</p></li>
+<li><p><strong>Asks what is left</strong>, in one message, each question with its default. Your answers for these data:</p>
+<table class="table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>It may ask</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>what to pick, from which map</td>
+<td>RyR1, EMD-54612</td>
+</tr>
+<tr class="even">
+<td>its widest diameter</td>
+<td>340 Å, read off the map; the map is C4 about z, so <code>z_axis_symmetry = 4</code> for picking (only shortens the search)</td>
+</tr>
+<tr class="odd">
+<td>gold beads, size</td>
+<td>yes, 10 nm (step 6)</td>
+</tr>
+<tr class="even">
+<td>membrane, how far</td>
+<td>yes, RyR1 spans the SR membrane; search within ~17.5 nm of it</td>
+</tr>
+<tr class="odd">
+<td>gain-corrected?</td>
+<td>no: <code>gain.mrc</code> beside the frames, rotation 0, flip 1</td>
+</tr>
+<tr class="even">
+<td>Cs</td>
+<td>2.7 mm; most likely 300 kV and 2-7 µm nominal defocus too (EMD-54612’s record, not confirmed for these files)</td>
+</tr>
+<tr class="odd">
+<td>tilt-axis angle</td>
+<td>84.0°, as step 6 measured; its sign is not known</td>
+</tr>
+<tr class="even">
+<td>one series first, or all</td>
+<td>all five</td>
+</tr>
+<tr class="odd">
+<td>where the outputs go</td>
+<td><code>outputs/ryr1-tutorial</code>, which exists with all five series</td>
+</tr>
+<tr class="even">
+<td>MRA right after picking, or look first</td>
+<td>look first</td>
+</tr>
+<tr class="odd">
+<td>particles per tomogram</td>
+<td>not known: keep the default, twice pytom’s recommendation</td>
+</tr>
+<tr class="even">
+<td>partitions, GPUs, memory</td>
+<td>GPU stages and the MRA: <code>--partition=cryo5000 --reservation=tomo --gres=gpu:a5000:1 --cpus-per-task=8 --mem=40G</code>; CPU stages: <code>--partition=cs-cpu --reservation=tomo --cpus-per-task=8 --mem=31G</code></td>
+</tr>
+</tbody>
+</table>
+<p>The partitions are what the course was given: every job runs in the reservation <code>tomo</code>; the GPU nodes are two nodes of eight RTX A5000 cards (24 GB each), shared by twelve groups, so one card and at most 40 GB a job; jobs on <code>cs-cpu</code> must ask for 8 CPUs and 31 GB. The MRA too runs on one card.</p>
+<p>One thing it will not ask, and these data need: the CTF search window. Its rule is the code’s default, ±1000 Å, which fits only the views near zero tilt on these data, because the defocus moves with the tilt. Tell it: <code>[ctf] defocus_search_window_angstrom = 10000</code>, as in the tutorial’s lane, and a first-fit defocus range of 1-8 µm. The frames’ super-resolution binning, <code>[motion] ftbin = 2</code>, it sets itself from the frame size.</p>
+<p>And one the course needs for its time: the MRA’s search grid. The MRA’s first two rounds search every orientation, by the lab’s rules on a 9.0° and a 7.8° grid for these particles, which took 8 hours on one A5000 here. On a 17° grid it took 1 hour 20 minutes, and the classes did not look worse. Tell it: <code>[mra] global_step_deg = 17</code> and <code>name = "bin8-ssn-g17"</code>, as in the tutorial’s lane, and why.</p></li>
+<li><p><strong>Writes the lane</strong> into <code>configs/lanes/</code>, with the source of every value in a comment (you, a header, a rule, or a guess, labelled as one). The client shows you the file and asks before writing it. Read it, then approve it once; in Codex the question is <em>Would you like to make the following edits?</em>, and the answer <strong>Yes, proceed</strong>.</p></li>
+<li><p><strong>Checks it</strong> with <code>run_series.py --list-steps</code>, which refuses any key the pipeline does not read.</p></li>
+</ol>
+<p>Compare what it wrote with the tutorial’s own lane, <a href="https://github.com/aberdichevskaia/cryoet-pipeline/blob/main/docs/tutorials/ryr1/ryr1-tutorial-stockholm.toml"><code>ryr1/ryr1-tutorial-stockholm.toml</code></a>, whose time limits are 3 hours for motion correction, 12 for the alignment, 8 for the CTF and the tomogram, a day for the <code>gpu</code> stage and two for the MRA. Differences are not errors by themselves: ask it to explain any you do not understand.</p>
+</section>
+<section id="dry-run-yes-submission" class="level2">
+<h2 data-anchor-id="dry-run-yes-submission">9. Dry run, yes, submission</h2>
+<p>It then runs the dry run and shows you what it printed: four jobs (<code>motion</code>, <code>align</code>, <code>cpu</code>, <code>gpu</code>), each waiting for the one before, the series, what Slurm said of each stage when asked with <code>sbatch --test-only</code> (when and where it would start, each stage judged alone), and any <code>would refuse:</code> line with what it means. A stage Slurm refuses comes with Slurm’s own reason, for example a reservation or partition your account may not use. It submits with <code>--until-stage</code> set to the stage that ends at particle extraction, because you said you would look at the picks first.</p>
+<p>The dry run also lists, under <em>set where the lab’s rules leave the key unset</em>, every value the lane sets that a rule would leave out, with the rule. The course’s lane sets four, each with its reason in a comment: <code>[ctf] defocus_search_window_angstrom</code>, <code>[ctf] max_excluded_views</code>, <code>[extract] pad_edges</code> and <code>[mra] global_step_deg</code>. Ask where any other one came from. A count such as <code>[pick] number_of_particles</code> changes how many picks you get and whether pick QC passes: on 26 November 2026 a lane that had copied 2000 from another lane picked 755 on series 125, where the rule gave 632.</p>
+<p>It asks whether to submit. Answer with a clear yes. It then runs the same command without <code>--dry-run</code> and with <code>--reason</code>, and reports the job IDs. If anything changed between the dry run and your yes, it has to run the dry run again and ask again; the script refuses otherwise. Every dry run and every submission is written to the project’s journal, <code>outputs/ryr1-tutorial/journal.jsonl</code>.</p>
+<p>In Codex there is one more question. A submission runs outside Codex’s sandbox, so Codex shows the command and asks <em>Would you like to run the following command?</em> Check that it is the dry run’s command without <code>--dry-run</code>, with <code>--reason</code>, and answer <strong>Yes, proceed</strong>. Never the answer that says <em>don’t ask again</em>: it would let every command that starts the same way run without asking, for the rest of the session.</p>
+</section>
+<section id="while-the-jobs-run" class="level2">
+<h2 data-anchor-id="while-the-jobs-run">10. While the jobs run</h2>
+<p>Ask it how things stand, as often as you like:</p>
+<blockquote class="blockquote">
+<p>How is ryr1-tutorial doing?</p>
+</blockquote>
+<p>It runs <code>scripts/show_project.py</code> (its <code>project-status</code> skill) and summarises which series are done, which are running, which failed and where, and the QC warnings. It can also answer what a QC warning means, citing the file and the line it read. The <code>motion</code> job’s log warns that the node has no <code>cuobjdump</code>, so MotionCor3’s GPU code goes unchecked: on cryoem.se that is expected, and not a failure.</p>
+<p><strong>If a job fails</strong>, ask why:</p>
+<blockquote class="blockquote">
+<p>The cpu job of ryr1-tutorial failed. Why, and what do we do?</p>
+</blockquote>
+<p>It reads the failure with <code>scripts/show_failure.py</code>, checks the playbook (<code>docs/agent/playbook/</code>) for a problem met before, and proposes a fix from the recipes known to be safe, usually a resubmission from the failed stage with <code>--overwrite</code>. That needs its dry run, then your yes to the submission and to <code>--overwrite</code>. It will not rerun a failure that reproduces without changing something first.</p>
+<p><strong>If the cause cannot be fixed in the course’s time</strong>, go on from the course’s results. The same lane has run through every stage in the course folder, in <code>/mnt/cephfs/home/tomobear/cryoet-pipeline/outputs/ryr1-tutorial</code>. Copied into your clone at the same place, it is a project like your own: its records name its files from the clone’s root, and it reads the frames from the course folder as yours does. Make the copy yourself, in your own terminal: set your project aside, so that nothing of it is lost, and copy the course’s in its place (some 40 GB, a few minutes):</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mv</span> outputs/ryr1-tutorial outputs/ryr1-tutorial.mine</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> outputs</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> <span class="at">-r</span> /mnt/cephfs/home/tomobear/cryoet-pipeline/outputs/ryr1-tutorial outputs/</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Without a project of your own, skip the <code>mv</code>, but not <code>mkdir -p outputs</code>: in a clone without an <code>outputs</code> folder, <code>cp</code> would make <code>outputs</code> itself the copy, and the pipeline would not find the project (one course account, 26 November).</p>
+<p>It holds the results of every stage, the MRA’s too, so you can read them right away, from step 11 on. Its MRA ran by the lab’s rules alone, before the course’s lane had its <code>[mra]</code>, so its run is <code>bin8-ssn</code>: in steps 13 to 15, read <code>bin8-ssn</code> where they say <code>bin8-ssn-g17</code>, or have the assistant submit the MRA (step 13), which writes <code>bin8-ssn-g17</code> beside it. To run the rest yourself, tell the assistant which stage failed and that the project is now the course’s copy: it submits from the stage after, with its dry run and your yes, and with <code>--overwrite</code>, since that stage’s results and those after it are replaced by yours.</p>
+</section>
+<section id="look-at-the-picks" class="level2">
+<h2 data-anchor-id="look-at-the-picks">11. Look at the picks</h2>
+<p>When the <code>gpu</code> job has finished, ask it for the project’s report:</p>
+<blockquote class="blockquote">
+<p>Write the report for ryr1-tutorial.</p>
+</blockquote>
+<p><code>cryoet report</code> is not on its list of commands that run without asking, so the client asks you before running it (Codex, to run it outside its sandbox); it only reads the project and writes a PDF, <code>outputs/ryr1-tutorial/reports/report-bin8.pdf</code>. Open it in VS Code, or copy it to your laptop as in step 6, with <code>CLONE</code> named there:</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">scp</span> <span class="st">"</span><span class="va">$CLONE</span><span class="st">/outputs/ryr1-tutorial/reports/report-bin8.pdf"</span> .</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Read it yourself:</p>
+<ul>
+<li><strong>the summary table</strong>: each step’s verdict per series. A <code>warning</code> does not stop the chain, so read each one;</li>
+<li><strong>tilt alignment</strong>: the residual and the beads per tilt, and the tilt axis the alignment solved. Is it the axis step 6 measured from the raw tilts?</li>
+<li><strong>CTF</strong>: which views were fitted. On these data a few of the highest tilts may find no rings. If a series has five such views or fewer, they are left out of the tomogram; with more, they stay in with an interpolated defocus, and the QC warns;</li>
+<li><strong>the tomogram and its membranes</strong>: is the membrane segmentation on the membranes?</li>
+<li><strong>the picks</strong>: on the tomogram, their scores against noise, and the galleries of picks by score, each turned to the template’s orientation. Good picks look like the template; the low-score end is where the false ones are.</li>
+</ul>
+<p>Ask the assistant about anything in it. What it says about a picture is an impression, and it says so.</p>
+<p><strong>The picks in 3D.</strong> <code>visualize-picks</code> has written, per series, <code>outputs/ryr1-tutorial/picks_view/&lt;series&gt;/</code>: the tomogram as <code>&lt;series&gt;.mrc</code>, a <code>&lt;series&gt;_open_in_chimerax.cxc</code> for ChimeraX with ArtiaX, and the picks as <code>&lt;series&gt;_picks.mod</code> for 3dmod. The folder holds everything it opens, so copy it whole to your laptop, some 300–400 MB a series (measured at MDC):</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">scp</span> <span class="at">-r</span> <span class="st">"</span><span class="va">$CLONE</span><span class="st">/outputs/ryr1-tutorial/picks_view/039"</span> .</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Then, on the laptop, open <code>039/039_open_in_chimerax.cxc</code> in ChimeraX, or the tomogram with its picks in 3dmod:</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">3dmod</span> 039/039.mrc 039/039_picks.mod</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>ArtiaX did not start in ChimeraX 1.12 for one of the organizers (a NumPy conflict, ArtiaX issue #56). Their fix, in the course’s <a href="https://cryoem-sweden.github.io/sta-workshop/2612/setup-guide.html">setup guide</a>: after <code>toolshed install ArtiaX</code>, run <code>pip install pandas==3.0.5</code> in ChimeraX’s command line. A <code>.cxc</code> written before 30 November 2026, such as those in the course’s results, opens the picks with <code>format relion</code>, which stopped with an error on a laptop at this course; if ChimeraX stops at that line, write <code>format star</code> in its place. 3dmod shows the same picks. Open one or two series: do the picks sit on density at the membranes?</p>
+</section>
+<section id="a-branch-161-aligned-by-aretomo2-optional" class="level2">
+<h2 data-anchor-id="a-branch-161-aligned-by-aretomo2-optional">12. A branch: 161 aligned by AreTomo2 (optional)</h2>
+<blockquote class="blockquote">
+<p><strong>Status, 24 November 2026.</strong> The branch ran once on cryoem.se, on 24 November 2026, in a test project up to the tomogram: AreTomo2 aligned 161 in a minute and a half on an A5000, and each lane’s status and report showed its own results.</p>
+</blockquote>
+<p>A lane can part from another earlier than at its own tomogram. Here 161 is aligned a second way, by AreTomo2’s projection matching instead of the gold beads, in the same project. The branch shares the main lane’s motion correction and coarse alignment of 161; it has its own fine alignment and CTF fit, labelled with <code>[lane] alignment_variant</code>, and its own aligned stack, tomogram and picks, under its own <code>[lane] variant</code>. Nothing of the main lane’s is replaced. AreTomo2 is found through <code>$ARETOMO</code>, which <code>session.sh</code> of step 1 sets. Ask:</p>
+<blockquote class="blockquote">
+<p>Align 161 a second way, with AreTomo2, beside the bead alignment, in the same project, up to the tomogram. Then write its report.</p>
+</blockquote>
+<p>It writes a copy of the lane that aligns on its own and starts at the fine alignment, without <code>[fiducials]</code> and with a <code>[reconstruct] thickness</code>, since AreTomo2 measures no sample depth; it shows it, dry-runs it and asks. The tutorial’s version is <a href="https://github.com/aberdichevskaia/cryoet-pipeline/blob/main/docs/tutorials/ryr1/ryr1-tutorial-stockholm-161-aretomo.toml"><code>ryr1/ryr1-tutorial-stockholm-161-aretomo.toml</code></a>, whose comments say how each value was chosen. The branch has to wait until the main lane’s jobs are done with 161, and the MRA until the branch’s are.</p>
+<p>Put the branch report’s pages for 161 beside the main report’s:</p>
+<ul>
+<li><strong>tilt alignment:</strong> the beads’ page shows tiltalign’s residual per tilt, AreTomo2’s the shifts of its last projection-matching pass. The two measure different things, so their numbers are not to be compared;</li>
+<li><strong>tilt angles:</strong> each page says by how much the alignment shifted the angles. In the test on cryoem.se the beads shifted them by +0.2°, AreTomo2, which tries whole degrees only, by −6°: the two tomograms are turned against each other by that difference, about the tilt axis;</li>
+<li><strong>CTF:</strong> the branch fits the CTF on its own aligned stack, and centres the search of every tilt on the fit of its 0° tilt, which after AreTomo2’s −6° is the one collected at +6°. In the test that left out two more of the most tilted views than the beads did, 24 of 29 against 26: their defocus lay past the ±1 µm searched (playbook entry C-1);</li>
+<li><strong>the tomograms:</strong> the same membranes and beads in both? Is one sharper, or tilted against the other?</li>
+</ul>
+</section>
+<section id="the-mra" class="level2">
+<h2 data-anchor-id="the-mra">13. The MRA</h2>
+<p>The MRA (multi-reference alignment) classifies the particles of all the series together: it aligns every particle to a few references and sorts them into classes. When you are satisfied with the picks:</p>
+<blockquote class="blockquote">
+<p>Run the MRA on the particles of the five series.</p>
+</blockquote>
+<p>It submits the lane’s <code>mra</code> stage with <code>--from-stage mra</code>. The dry run shows the run’s folder, <code>outputs/ryr1-tutorial/mra/bin8-ssn-g17</code>, and every setting with its source: the lab’s rules but for the 17° grid of step 8, which it marks as the lane’s. That is three references (two averages of 300 particles, one of noise, which collects the particles that resemble nothing), five rounds from coarse to fine, the 340 Å diameter from <code>[pick]</code>, the mask from it. It refuses while a series has no particles, or while one of your jobs still works on the series.</p>
+<p>The job runs on one A5000: with the 17° grid, the five series took 1 hour 20 minutes here. By the lab’s rules alone, with their finer grid for the first two iterations, which search every orientation, the same MRA took 8 hours here; at MDC, by the rules, on four A40s and four of the series, those two iterations took 40 and 83 minutes and the last three about 2 minutes together. If it stops on its time limit, the same submission carries the run on from its last finished iteration.</p>
+</section>
+<section id="read-the-classification-report" class="level2">
+<h2 data-anchor-id="read-the-classification-report">14. Read the classification report</h2>
+<p>The job writes <code>outputs/ryr1-tutorial/mra/&lt;run name&gt;_classification_report.pdf</code>, here <code>bin8-ssn-g17_classification_report.pdf</code>. Its pages, in order:</p>
+<ol type="1">
+<li>the parameters: the data per series, the starting references, the masks, every round’s search and how long it took;</li>
+<li>particles at their starting poses, and their average;</li>
+<li>the starting references;</li>
+<li>the class sizes after every iteration, and how many particles changed class;</li>
+<li>every iteration’s class averages, as central sections and z slices;</li>
+<li>the last classes by series and by picking score;</li>
+<li>particles of each last class.</li>
+</ol>
+<p>What to look for: does a class show RyR1’s square shape, with the membrane? Is the noise class taking mostly low-score picks? Do the classes differ in the particles or only in how they are seen? On these data at bin8, earlier MRA runs split the particles by viewing direction, top views against side views, which the missing wedge makes look different: two such classes are one particle.</p>
+<p>Then, for instance:</p>
+<blockquote class="blockquote">
+<p>Class 2 looks like RyR1. Run only its particles again.</p>
+</blockquote>
+<p>It writes a copy of the lane whose <code>[mra]</code> names the run and the class (<code>from_run</code>, <code>from_classes</code>), with any settings you change, and submits it with <code>--from-stage mra</code> after the dry run and your yes.</p>
+</section>
+<section id="a-class-to-relion-5-optional" class="level2">
+<h2 data-anchor-id="a-class-to-relion-5-optional">15. A class to RELION 5 (optional)</h2>
+<p>The MRA sorts the particles; it does not give a resolution. For a gold-standard refinement, a class that looks like RyR1 can go to RELION 5:</p>
+<blockquote class="blockquote">
+<p>Export class 2 of bin8-ssn-g17 to RELION.</p>
+</blockquote>
+<blockquote class="blockquote">
+<p><strong>Status, 26 November 2026.</strong> The export is new. On cryoem.se, with the module <code>relion/5.1</code>, a first export of class 1 of the course’s MRA (<code>bin8-ssn</code>, by the lab’s rules) stopped at Refine3D’s first iteration (“subtomo multiplicity correction only applies to ctf_premultiplied data”): RELION 5.1.1 refuses its own 3D pseudo-subtomograms. The export now has Extract write 2D stacks, and the same class, exported again, ran through Extract and Refine3D in 9 minutes on one A5000 (job 628711). An export written before that has no <code>--stack2d</code> in its <code>relion_commands.sh</code>: ask for it again into a new folder (<code>--out</code>), since an export is never written over. Tell Anna what happens.</p>
+</blockquote>
+<p>Its <code>relion-export</code> skill runs <code>scripts/export_relion.py</code> as a dry run and shows you what it printed:</p>
+<ul>
+<li>the class’s particles after the run’s last finished iteration;</li>
+<li>the duplicates it leaves out;</li>
+<li>the two halves. Neighbours closer than a box stay in one half and the halves are balanced over the whole class, so they come out nearly equal unless one group of neighbours holds a large part of the class; the dry run names the largest group;</li>
+<li>a note per series. For these frames, which have no mdocs, the notes say that the acquisition order comes from the tilt order, here the angle order, and that there is no dose.</li>
+</ul>
+<p><strong>From a copy of the course’s results</strong> (step 10), tell it so: the export needs <code>--project outputs/ryr1-tutorial</code>. The MRA run names the folder it ran in, the course’s, where you cannot write, and the export writes into that project unless told otherwise. Class 1 of <code>bin8-ssn</code> was exported in the course’s run, so the copy holds <code>relion/bin8-ssn-class1</code> already, and an export is never written over: for that class, ask for a new folder (<code>--out</code>).</p>
+<p><strong>For these data, no dose.</strong> If it offers <code>--dose-per-tilt</code>, say no: with the order unknown, a dose would weight the wrong tilts if they were taken dose-symmetrically. Without a dose, RELION weights no tilt by dose.</p>
+<p>After your yes it exports, to <code>outputs/ryr1-tutorial/relion/bin8-ssn-g17-class2/</code>:</p>
+<ul>
+<li><code>relion_commands.sh</code>: an Extract, then a gold-standard Refine3D with local searches from the MRA’s poses, without symmetry, both at the MRA’s pixel (13.44 Å here). This first refinement checks the export rather than reaching ~20 Å; finer pixels come after, by extracting again at a lower <code>--bin</code>;</li>
+<li><code>README.md</code>, which says why each value is what it is.</li>
+</ul>
+<p>It then gives you the <code>sbatch</code> line the export printed. RELION is yours to run: the assistant never runs RELION, <code>relion_commands.sh</code> or <code>mpirun</code>, and cannot call <code>sbatch</code>. <code>relion_commands.sh</code> takes RELION from your <code>PATH</code>, from the modules <code>RELION5_MODULE</code> names, and from an installation <code>RELION5_HOME</code> names. On cryoem.se the module is <code>relion/5.1</code>. In your own terminal (not with <code>!</code>), set it for the job, which takes it from your shell:</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">RELION5_MODULE</span><span class="op">=</span>relion/5.1</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Then run that line, with the course’s GPU options in place of <code>&lt;GPU partition and --gres&gt;</code>: one A5000, which the two Refine3D workers share, and the course’s 40 GB.</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> <span class="at">--nodes</span><span class="op">=</span>1 <span class="at">--ntasks</span><span class="op">=</span>3 <span class="at">--cpus-per-task</span><span class="op">=</span>8 <span class="at">--time</span><span class="op">=</span>1-00:00:00 <span class="dt">\</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">--partition</span><span class="op">=</span>cryo5000 <span class="at">--reservation</span><span class="op">=</span>tomo <span class="at">--gres</span><span class="op">=</span>gpu:a5000:1 <span class="at">--mem</span><span class="op">=</span>40G <span class="dt">\</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">--chdir</span><span class="op">=&lt;</span>the folder it gave you<span class="op">&gt;</span> --wrap <span class="st">"./relion_commands.sh"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><code>relion_commands.sh</code> first checks that RELION starts, and stops, naming what is missing, if it does not. The job’s log, <code>slurm-&lt;job id&gt;.out</code>, is written in the export’s folder; the assistant can read it for you.</p>
+</section>
+<section id="good-to-know" class="level2">
+<h2 data-anchor-id="good-to-know">Good to know</h2>
+<ul>
+<li><p><strong>It submits only through <code>submit_lanes.py</code> and <code>submit_recipe.py</code>.</strong> It cannot call <code>sbatch</code> or <code>srun</code>, and it will not write a batch script for an experiment the recipes do not cover: it stops and asks a person instead.</p></li>
+<li><p><strong>Do not get round its rules.</strong> In particular, do not run an install, a submission, <code>scancel</code> or <code>--overwrite</code> with the <code>!</code> prefix, which both clients have: in Claude Code <code>!</code> runs a command outside the rules and the guard, and in Codex that has not been checked. Run such a command in your own terminal, or through the assistant with its dry run and your yes. In Codex, do not answer a question with <em>Yes, and don’t ask again …</em>: the launcher removes that answer at the next start, but until then it lets every command that starts the same way run without asking.</p></li>
+<li><p><strong>It does not change the pipeline.</strong> If it suspects a bug, it says so with its evidence, for a person to fix.</p></li>
+<li><p><strong>Every submission and every export it makes is in the journal</strong>, <code>outputs/ryr1-tutorial/journal.jsonl</code>, with the client, the model and your reason; a submission also with the lane file’s text.</p></li>
+<li><p><strong>When something refuses</strong>, it shows you the refusal and explains it. The ones met most often:</p>
+<table class="table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>It says</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>$MOTIONCOR3 is not set</code> (or another <code>$…</code>)</td>
+<td>the session’s shell lacks the tool variables: leave the session, run the two lines of step 1, and <code>scripts/assistant -c</code></td>
+</tr>
+<tr class="even">
+<td><code>session.sh: load the course module first</code></td>
+<td><code>module load tomobear/2026</code> comes before <code>source ~/cryoet/session.sh</code></td>
+</tr>
+<tr class="odd">
+<td><code>Cannot activate, prefix does not exist</code>, naming <code>~/.local/share/mamba</code>, or <code>Shell not initialized</code></td>
+<td><code>micromamba activate</code> ran in a terminal without <code>session.sh</code>, which says where the environments are: run the two lines of step 1 instead; <code>session.sh</code> activates the environment itself</td>
+</tr>
+<tr class="even">
+<td>a stage refused by Slurm, with Slurm’s reason</td>
+<td>the stage’s <code>sbatch</code> options do not fit what your account may use: compare them with step 8, and ask the organizers if the reservation has ended</td>
+</tr>
+<tr class="odd">
+<td><code>… already exists but has no manifest for …</code></td>
+<td>the project lacks that series: run the <code>cryoet init … --add-series</code> it prints, yourself</td>
+</tr>
+<tr class="even">
+<td>a series is busy, naming a job</td>
+<td>one of your jobs works on that series; wait until it has ended</td>
+</tr>
+<tr class="odd">
+<td><code>the MRA reads the particles extracted under 'bin8', and cannot</code></td>
+<td>a series has no particles yet: wait for its <code>gpu</code> job, or ask why it failed</td>
+</tr>
+<tr class="even">
+<td><code>… is there already; an export is never written over</code></td>
+<td>that class was exported into that folder before, as class 1 of the copied <code>bin8-ssn</code> was: ask for a new folder (<code>--out</code>)</td>
+</tr>
+<tr class="odd">
+<td>CTFFIND 4 refused</td>
+<td><code>$CTFFIND5</code> is not set: the two lines of step 1, as above</td>
+</tr>
+<tr class="even">
+<td>a stage of yours failed and cannot be fixed in time</td>
+<td>go on from the course’s results: step 10</td>
+</tr>
+</tbody>
+</table></li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<div class="course-content-next-navigation" hidden="" data-content-next-from="index.html">
+    <a class="course-content-next-link" href="" data-content-navigation-page="day-1/introduction.html">
+    <span class="course-content-next-label">Next</span>
+    <span class="course-content-next-title">
+        nextPYP →
+    </span>
+</a>
+</div>
+<div class="course-content-next-navigation" hidden="" data-content-next-from="day-1/introduction.html">
+    <a class="course-content-prev-link" href="" data-content-navigation-page="index.html">
+    <span class="course-content-next-label">Previous</span>
+    <span class="course-content-next-title">
+        ← Introduction
+    </span>
+</a><a class="course-content-next-link" href="" data-content-navigation-page="day-2/introduction.html">
+    <span class="course-content-next-label">Next</span>
+    <span class="course-content-next-title">
+        TomoBEAR →
+    </span>
+</a>
+</div>
+<div class="course-content-next-navigation" hidden="" data-content-next-from="day-2/introduction.html">
+    <a class="course-content-prev-link" href="" data-content-navigation-page="day-1/introduction.html">
+    <span class="course-content-next-label">Previous</span>
+    <span class="course-content-next-title">
+        ← nextPYP
+    </span>
+</a><a class="course-content-next-link" href="" data-content-navigation-page="day-2/ryr1-without-assistant.html">
+    <span class="course-content-next-label">Next</span>
+    <span class="course-content-next-title">
+        RyR1 tutorial, without the assistant →
+    </span>
+</a>
+</div>
+<div class="course-content-next-navigation" hidden="" data-content-next-from="day-2/ryr1-without-assistant.html">
+    <a class="course-content-prev-link" href="" data-content-navigation-page="day-2/introduction.html">
+    <span class="course-content-next-label">Previous</span>
+    <span class="course-content-next-title">
+        ← TomoBEAR
+    </span>
+</a><a class="course-content-next-link" href="" data-content-navigation-page="day-2/ryr1-with-assistant.html">
+    <span class="course-content-next-label">Next</span>
+    <span class="course-content-next-title">
+        RyR1 tutorial, with the assistant →
+    </span>
+</a>
+</div>
+<div class="course-content-next-navigation" hidden="" data-content-next-from="day-2/ryr1-with-assistant.html">
+    <a class="course-content-prev-link" href="" data-content-navigation-page="day-2/ryr1-without-assistant.html">
+    <span class="course-content-next-label">Previous</span>
+    <span class="course-content-next-title">
+        ← RyR1 tutorial, without the assistant
+    </span>
+</a><a class="course-content-next-link" href="" data-content-navigation-page="day-3/introduction.html">
+    <span class="course-content-next-label">Next</span>
+    <span class="course-content-next-title">
+        Warp and M →
+    </span>
+</a>
+</div>
+<div class="course-content-next-navigation" hidden="" data-content-next-from="day-3/introduction.html">
+    <a class="course-content-prev-link" href="" data-content-navigation-page="day-2/ryr1-with-assistant.html">
+    <span class="course-content-next-label">Previous</span>
+    <span class="course-content-next-title">
+        ← RyR1 tutorial, with the assistant
+    </span>
+</a>
+</div>
+<div class="landing-footer"><div class="landing-footer__meta"><p>By SciLifeLab. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p><p>This website was built using the <a href="https://github.com/SciLifeLab-Training/scilifelab-training-template">SciLifeLab Training Webpage Template</a> and is hosted on GitHub Pages.</p></div><div class="landing-footer__actions"><a href="https://github.com/cryoem-sweden/sta-workshop" class="landing-footer__image-link"><img src="" data-course-asset="img/github-neg.png" alt="GitHub repository" class="landing-footer__image"></a></div></div>
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    text: function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+  });
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+  function tippyHover(el, contentFn) {
+    const config = {
+      allowHTML: true,
+      content: contentFn,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start'
+    };
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      return note.innerHTML;
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+</body></html>
