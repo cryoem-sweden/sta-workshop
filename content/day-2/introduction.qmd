@@ -3,4 +3,7 @@ title: "TomoBEAR"
 order: 1
 ---
 
-The tutorial for this session will be published here before the course.
+There are two versions of the tutorial for this session. Both process the same data with the same jobs:
+
+- [RyR1 tutorial, without the assistant](ryr1-without-assistant.qmd): you type every command yourself.
+- [RyR1 tutorial, with the assistant](ryr1-with-assistant.qmd): an AI assistant helps you.
