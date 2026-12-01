@@ -121,6 +121,7 @@ events:
     location: "Air & Fire"
     people:
       - Alberto Bartesaghi
+      - Alperen Tupurtu
     content: ""
 
   - title: "Lunch"
@@ -140,6 +141,7 @@ events:
     location: "Air & Fire"
     people:
       - Alberto Bartesaghi
+      - Alperen Tupurtu
     content: ""
 
   - title: "Coffee / tea"
@@ -159,6 +161,7 @@ events:
     location: "Air & Fire"
     people:
       - Alberto Bartesaghi
+      - Alperen Tupurtu
     content: ""
 
 
@@ -224,13 +227,14 @@ events:
     people: []
     content: ""
 
-  - title: "Tomobear2 — Practical (cont.)"
+  - title: "Tomobear2 — Lecture & Practical"
     type: practical
     group: "Day 2"
     start: 2026-12-03T15:45:00
     end: 2026-12-03T16:45:00
     location: "Air & Fire"
     people:
+      - Misha Kudryashev
       - Anna Berdichevskaia
     content: ""
 
