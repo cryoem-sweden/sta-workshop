@@ -1,9 +1,9 @@
-The tutorial for this session will be published here before the course.
-
 ---
 title: "Warp and M"
 order: 1
 ---
+
+The tutorial for this session will be published here before the course.
 
 In this session you process tilt series with Warp/M through Relay, a web interface for these programs. The steps follow the WarpTools tutorial [Quick Start: Tilt Series](https://warpem.github.io/warp/user_guide/warptools/quick_start_warptools_tilt_series/), which uses the same data set, EMPIAR-10491.
 
