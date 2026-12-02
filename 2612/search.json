@@ -291,7 +291,21 @@
     "href": "content/day-3/introduction.html",
     "title": "Warp and M",
     "section": "",
-    "text": "Cryo-ET and Subtomogram averaging Workshop\n\n                \n\n                \n\n                    \n\nOverview\nContent\nSchedule\n\nInformation\n\nPreparation\nLaptop setup guide\nPracticalities\nAnnouncements\nTeam\nSyllabus\n\n\n\n                    \n\n                \n\n            \n\n            \n\n\n\n\n            \n\n        \n\n    \n\n\n    \n        \n            \n        \n        \n\n    Introduction\n\n\n    \n        Day 1: nextPYP\n        \n    \n    \n\n    nextPYP\n\n\n\n\n    \n        Day 2: TomoBEAR\n        \n    \n    \n\n    TomoBEAR\n\n\n    RyR1 tutorial, without the assistant\n\n\n    RyR1 tutorial, with the assistant\n\n\n\n\n    \n        Day 3: Warp/M\n        \n    \n    \n\n    Warp and M\n\n\n\n\n        \n            \n        \n    \n\n\n\n\n\n\nThe tutorial for this session will be published here before the course."
+    "text": "Overview\nContent\nSchedule\n\nInformation\n\nPreparation\nLaptop setup guide\nPracticalities\nAnnouncements\nTeam\nSyllabus\n\n\n\n                    \n\n                \n\n            \n\n            \n\n\n\n\n            \n\n        \n\n    \n\n\n    \n        \n            \n        \n        \n\n    Introduction\n\n\n    \n        Day 1: nextPYP\n        \n    \n    \n\n    nextPYP\n\n\n\n\n    \n        Day 2: TomoBEAR\n        \n    \n    \n\n    TomoBEAR\n\n\n    RyR1 tutorial, without the assistant\n\n\n    RyR1 tutorial, with the assistant\n\n\n\n\n    \n        Day 3: Warp/M\n        \n    \n    \n\n    Warp and M\nThe tutorial for this session will be published here before the course.\nIn this session you process tilt series with Warp/M through Relay, a web interface for these programs. The steps follow the WarpTools tutorial Quick Start: Tilt Series, which uses the same data set, EMPIAR-10491."
+  },
+  {
+    "objectID": "content/day-3/introduction.html#start-relay",
+    "href": "content/day-3/introduction.html#start-relay",
+    "title": "Warp and M",
+    "section": "Start Relay",
+    "text": "Start Relay\nEach group runs its own Relay on a GPU node of the cluster.\n\nLog in to login.cryoem.se with your group account.\nStart Relay:\n/opt/cryoem/relay/relay-start\nAfter a short wait it prints the node, the port and a command, for example:\nRelay runs on gpu54, port 5101.\nOn your laptop, run:\n  ssh -L 5101:gpu54:5101 ws01@login.cryoem.se\nOpen a new terminal on your laptop and run the ssh -L line exactly as printed. Keep this terminal open. On Windows, use PowerShell. If PowerShell does not find ssh, use a local terminal in MobaXterm (“Start local terminal”).\nOpen http://localhost:&lt;port&gt; in your browser and log in with the Relay user on your group card.\n\nRelay keeps running when your laptop sleeps or the connection drops. Run the ssh -L line again to reconnect."
+  },
+  {
+    "objectID": "content/day-3/introduction.html#tips",
+    "href": "content/day-3/introduction.html#tips",
+    "title": "Warp and M",
+    "section": "Tips",
+    "text": "Tips\n\nRun jobs on the queue “Compute (16 cores, 40GB, 1 GPU)”. This is your group’s part of the node.\nIf Relay says that a request “exceeds queue capacity”, lower “Memory per worker” or “Number of threads”.\n3D refinement: set “Number of threads” to 5. With 1 thread it takes about three times longer.\nYou can ignore RELION warnings about unknown labels (wrpTemplateMatch...) and about the “relion-4 definition of projection matrices”."
   },
   {
     "objectID": "syllabus.html",
