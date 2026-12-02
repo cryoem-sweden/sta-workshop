@@ -4,5 +4,6 @@ order: 1
 ---
 
 nextPYP runs on a server of the nextPYP team. You only need a web browser,
-no login to our cluster. The tutorial for this session will be published
-here before the course.
+no login to our cluster.
+
+- [nextPYP tutorial for this workshop](https://nextpyp.app/files/pyp/0.7.4/docs/workshops/stockholm2026.html)
