@@ -1,6 +1,39 @@
+The tutorial for this session will be published here before the course.
+
 ---
 title: "Warp and M"
 order: 1
 ---
 
-The tutorial for this session will be published here before the course.
+In this session you process tilt series with Warp/M through Relay, a web interface for these programs. The steps follow the WarpTools tutorial [Quick Start: Tilt Series](https://warpem.github.io/warp/user_guide/warptools/quick_start_warptools_tilt_series/), which uses the same data set, EMPIAR-10491.
+
+## Start Relay
+
+Each group runs its own Relay on a GPU node of the cluster.
+
+1. Log in to `login.cryoem.se` with your group account.
+2. Start Relay:
+
+   ```bash
+   /opt/cryoem/relay/relay-start
+   ```
+
+   After a short wait it prints the node, the port and a command, for example:
+
+   ```
+   Relay runs on gpu54, port 5101.
+   On your laptop, run:
+     ssh -L 5101:gpu54:5101 ws01@login.cryoem.se
+   ```
+
+3. Open a new terminal on your laptop and run the `ssh -L` line exactly as printed. Keep this terminal open. On Windows, use PowerShell. If PowerShell does not find `ssh`, use a local terminal in MobaXterm ("Start local terminal").
+4. Open `http://localhost:<port>` in your browser and log in with the Relay user on your group card.
+
+Relay keeps running when your laptop sleeps or the connection drops. Run the `ssh -L` line again to reconnect.
+
+## Tips
+
+- Run jobs on the queue "Compute (16 cores, 40GB, 1 GPU)". This is your group's part of the node.
+- If Relay says that a request "exceeds queue capacity", lower "Memory per worker" or "Number of threads".
+- 3D refinement: set "Number of threads" to 5. With 1 thread it takes about three times longer.
+- You can ignore RELION warnings about unknown labels (`wrpTemplateMatch...`) and about the "relion-4 definition of projection matrices".
