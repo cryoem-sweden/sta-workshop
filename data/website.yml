@@ -115,8 +115,10 @@ website:
 
     title: "Welcome to the workshop"
 
-    text: >
+    text: |
       The focus of the workshop is to provide training in some of the most recent developments of CryoET and STA data processing using for instance nextPYP, TomoBEAR, Warp/M, taught by the developers themselves.
+
+      We thank the [Knut & Alice Wallenberg Foundation](https://kaw.wallenberg.org/en), the [Novo Nordisk Foundation](https://novonordiskfonden.dk/en) and SciLifeLab (events grant) for funding this workshop.
 
     image:
       # Replace with the path to the welcome image.
