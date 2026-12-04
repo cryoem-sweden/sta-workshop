@@ -35,3 +35,11 @@ Relay keeps running when your laptop sleeps or the connection drops. Run the `ss
 - If Relay says that a request "exceeds queue capacity", lower "Memory per worker" or "Number of threads".
 - 3D refinement: set "Number of threads" to 5. With 1 thread it takes about three times longer.
 - You can ignore RELION warnings about unknown labels (`wrpTemplateMatch...`) and about the "relion-4 definition of projection matrices".
+
+```
+{{ relion }}
+module load relion/5.1
+export OMPI_MCA_rmaps_base_oversubscribe=1
+export OMPI_MCA_hwloc_base_binding_policy=none
+{{ /relion }}
+```
