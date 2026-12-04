@@ -305,7 +305,7 @@
     "href": "content/day-3/introduction.html#tips",
     "title": "Warp and M",
     "section": "Tips",
-    "text": "Tips\n\nRun jobs on the queue “Compute (16 cores, 40GB, 1 GPU)”. This is your group’s part of the node.\nIf Relay says that a request “exceeds queue capacity”, lower “Memory per worker” or “Number of threads”.\n3D refinement: set “Number of threads” to 5. With 1 thread it takes about three times longer.\nYou can ignore RELION warnings about unknown labels (wrpTemplateMatch...) and about the “relion-4 definition of projection matrices”."
+    "text": "Tips\n\nRun jobs on the queue “Compute (16 cores, 40GB, 1 GPU)”. This is your group’s part of the node.\nIf Relay says that a request “exceeds queue capacity”, lower “Memory per worker” or “Number of threads”.\n3D refinement: set “Number of threads” to 5. With 1 thread it takes about three times longer.\nYou can ignore RELION warnings about unknown labels (wrpTemplateMatch...) and about the “relion-4 definition of projection matrices”.\n\n{{ relion }}\nmodule load relion/5.1\nexport OMPI_MCA_rmaps_base_oversubscribe=1\nexport OMPI_MCA_hwloc_base_binding_policy=none\n{{ /relion }}"
   },
   {
     "objectID": "syllabus.html",

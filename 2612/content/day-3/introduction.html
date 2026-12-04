@@ -734,6 +734,11 @@ On your laptop, run:
 <li>3D refinement: set “Number of threads” to 5. With 1 thread it takes about three times longer.</li>
 <li>You can ignore RELION warnings about unknown labels (<code>wrpTemplateMatch...</code>) and about the “relion-4 definition of projection matrices”.</li>
 </ul>
+<pre><code>{{ relion }}
+module load relion/5.1
+export OMPI_MCA_rmaps_base_oversubscribe=1
+export OMPI_MCA_hwloc_base_binding_policy=none
+{{ /relion }}</code></pre>
 
 
 </section>
